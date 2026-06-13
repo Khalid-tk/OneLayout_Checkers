@@ -55,7 +55,7 @@ public class HelloApplication extends Application {
         root.setPrefWidth(500);
         root.setPrefHeight(420);
 
-        root.getChildren().addAll(newGameButton, resignbutton, message);
+        root.getChildren().addAll(board, newGameButton, resignbutton, message);
         root.setStyle("-fx-background-color: darkgreen; -fx-border-color: darkred; -fx-border-width: 3;");
         Scene scene = new Scene(root);
         stage.setTitle("Doing your own layout!");
@@ -83,7 +83,7 @@ public class HelloApplication extends Application {
         }
     }
 
-    private class CheckerBoard extends Canvas {
+    private static class CheckerBoard extends Canvas {
 
         public CheckerBoard() {
             super(324, 324);
@@ -107,9 +107,6 @@ public class HelloApplication extends Application {
                     g.fillRect(2 + col*40, 2 + row*40, 40, 40);
                 }
             }
-        }
-
-        public void relocate(int i, int i1) {
         }
     }
 }
